@@ -28,12 +28,12 @@ jobs:
           echo "MODELPIN_START=$(date +%s)" >> "$GITHUB_ENV"
           echo "MODELPIN_CANDIDATE=$(tr -d '[:space:]' < "$MODELPIN_MODEL_FILE")" >> "$GITHUB_ENV"
       - id: modelpin
-        uses: samarthputhraya/Modelpin@7d076bf0be53dea700a4d26d59b32797b4c5b404   # v0.5.3, pinned by commit
+        uses: samarthputhraya/Modelpin@e88a307dd6acdf7f6188211edf26ad57d4237023   # v0.5.8, pinned by commit
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # edited as Setup says: this app uses Anthropic
         with:
           to: ${{ env.MODELPIN_CANDIDATE }}
-          modelpin-spec: "modelpin[providers]==0.5.3"
+          modelpin-spec: "modelpin[providers]==0.5.8"
           fail-on-regression: "false"
       - if: always()
         env:
@@ -41,7 +41,7 @@ jobs:
           MODELPIN_WEBHOOK_SECRET: ${{ secrets.MODELPIN_WEBHOOK_SECRET }}
           MP_CODE: ${{ steps.modelpin.outputs.verdict-exit-code }}
         run: |
-          pip install "modelpin-relay==0.1.1"
+          pip install "modelpin-relay==0.1.2"
           rm -f "$RUNNER_TEMP/modelpin-outcome.txt"
           modelpin-relay publish --exit-code "$MP_CODE" --since "$MODELPIN_START" --to "$MODELPIN_CANDIDATE" --outcome-file "$RUNNER_TEMP/modelpin-outcome.txt" || echo "::warning::Modelpin's relay reported a problem; see the log above"
       - if: always()
@@ -60,6 +60,6 @@ jobs:
           MODELPIN_WEBHOOK_URL: ${{ secrets.MODELPIN_WEBHOOK_URL }}
           MODELPIN_WEBHOOK_SECRET: ${{ secrets.MODELPIN_WEBHOOK_SECRET }}
         run: |
-          pip install "modelpin==0.5.3" "modelpin-relay==0.1.1"
+          pip install "modelpin==0.5.8" "modelpin-relay==0.1.2"
           modelpin watch --scan --json > modelpin-watch.json || true
           modelpin-relay publish-watch --input modelpin-watch.json || echo "::warning::Modelpin couldn't publish this scan, so Jira won't show it; see the error above"

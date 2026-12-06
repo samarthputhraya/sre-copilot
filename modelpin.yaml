@@ -1,4 +1,4 @@
-# Modelpin settings for SRE Copilot (modelpin 0.5.3), added to this fork to measure the switch off the app's default
+# Modelpin settings for SRE Copilot (modelpin 0.5.8), added to this fork to measure the switch off the app's default
 # model before Anthropic retires it. config.py's claude_model and model.txt hold the same id.
 models:
   - claude-sonnet-4-5-20250929
